@@ -500,13 +500,58 @@ summary { min-height: 44px; display: flex; align-items: center; font-weight: 700
 }
 
 .status {
-  margin: 0 0 12px;
+  margin: 12px 0;
   padding: 10px 12px;
   border-radius: 12px;
   background: var(--good-soft);
   color: var(--good);
   font-weight: 700;
 }
+.sync-box { display: grid; gap: 10px; }
+.sync-box .sec { margin-top: 0; }
+.sync-box .secondary,
+.sync-box .primary { width: 100%; }
+.sync-code {
+  margin: 0;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 18px;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.sync-input {
+  font-size: 16px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.sync-pill::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: currentColor;
+}
+.sync-pill[data-state="synchronisiert"] { color: var(--good); }
+.sync-pill[data-state="offline"] { color: var(--gold); }
+.sync-pill[data-state="fehler"] { color: var(--bad); }
+.sync-pill[data-state="laeuft"] { color: var(--accent); }
 
 .modal {
   position: fixed;

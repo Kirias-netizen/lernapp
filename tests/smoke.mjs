@@ -76,6 +76,10 @@ const context = await browser.newContext({
   hasTouch: true,
   locale: "de-DE",
 });
+const smokeCode = `test-smoke-${crypto.randomUUID().replaceAll("-", "")}`;
+await context.addInitScript((code) => {
+  localStorage.setItem("lernapp.sync.v1", JSON.stringify({ code }));
+}, smokeCode);
 const page = await context.newPage();
 const errors = [];
 page.on("pageerror", (error) => errors.push(`pageerror: ${error.message}`));
