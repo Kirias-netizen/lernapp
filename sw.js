@@ -1,5 +1,5 @@
 // CACHE_VERSION hochzählen, wenn sich die App oder der Katalog ändert.
-const CACHE_VERSION = "1";
+const CACHE_VERSION = "2";
 const CACHE = `lernapp-${CACHE_VERSION}`;
 
 const ASSETS = [
@@ -8,6 +8,7 @@ const ASSETS = [
   "./js/app.js",
   "./js/catalog.js",
   "./js/progress.js",
+  "./js/sync.js",
   "./js/grader.js",
   "./js/luecken.js",
   "./data/katalog.json",
@@ -43,9 +44,9 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
-  if (request.method !== "GET") return;
-
   const url = new URL(request.url);
+  if (url.hostname === "pdhdzilewcizrnidstln.supabase.co" || url.hostname.endsWith(".supabase.co")) return;
+  if (request.method !== "GET") return;
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith("/sw.js")) return;
 

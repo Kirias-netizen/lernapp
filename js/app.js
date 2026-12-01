@@ -13,6 +13,7 @@ import {
 } from "./progress.js";
 import { gradeOffeneFrage, BESTANDEN_AB } from "./grader.js";
 import { lueckenStand, lueckenAbschnitte } from "./luecken.js";
+import { adoptCode, ensureCode, setSyncUiHook, startSync, syncStatus } from "./sync.js";
 
 const MODE_LABEL = {
   karteikarte: "Karteikarten",
@@ -319,9 +320,11 @@ function renderHome() {
   const alleFaellig = alle.filter((card) => isDue(card.id));
   const mixCount = alleFaellig.length || alle.length;
 
+  const sync = syncStatus();
   return shell(`<header class="hero">
       <p class="brand">BBW · 7. Semester</p>
       <h1>Lernapp</h1>
+      <p class="sync-pill" data-sync-status data-state="${esc(sync.state)}">${esc(sync.label)}</p>
     </header>
     <h2 class="sec">Kurs</h2>
     <div class="courses">${cards}</div>
@@ -529,18 +532,31 @@ function renderWeak() {
 
 function renderSettings() {
   const status = ui.message ? `<p class="status" role="status">${esc(ui.message)}</p>` : "";
+  const sync = syncStatus();
   const modal = ui.confirm ? `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
       <div class="modal-card">
         <h2 id="reset-title">Fortschritt zurücksetzen?</h2>
-        <p>Dein ganzer Lernstand auf diesem Gerät wird gelöscht. Das lässt sich nicht rückgängig machen.</p>
+        <p>Der Lernstand auf diesem Gerät wird gelöscht. Geräte mit demselben Sync-Code übernehmen das beim nächsten Abgleich.</p>
         <button type="button" class="secondary" data-action="reset-cancel">Abbrechen</button>
         <button type="button" class="danger" data-action="reset-confirm">Ja, zurücksetzen</button>
       </div>
     </div>` : "";
   return shell(`<header class="hero">
       <h1>Einstellungen</h1>
-      <p class="lede">Dein Stand bleibt nur auf diesem Gerät. Es gibt kein Konto.</p>
+      <p class="lede">Kein Konto. Der Lernstand liegt auf diesem Gerät und wird über den Sync-Code abgeglichen.</p>
     </header>
+    <section class="sync-box" id="sync">
+      <h2 class="sec">Sync</h2>
+      <p class="fine">Gleicher Stand auf iPhone und MacBook. Trag diesen Code auf dem anderen Gerät ein. Wer den Code kennt, kann den Stand laden.</p>
+      <p class="sync-pill" data-sync-status data-state="${esc(sync.state)}" aria-live="polite">${esc(sync.label)}</p>
+      <p class="sync-code" id="sync-code">${esc(ensureCode())}</p>
+      <button type="button" class="secondary" data-action="copy-code">Code kopieren</button>
+      <label class="field">Code von anderem Gerät eingeben
+        <input id="sync-input" class="sync-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Code einfügen">
+      </label>
+      <button type="button" class="primary" data-action="adopt-code">Code übernehmen</button>
+      <p class="fine" id="sync-note"></p>
+    </section>
     ${status}
     <div class="stack">
       <button type="button" class="primary" data-action="export">Fortschritt exportieren</button>
@@ -748,6 +764,47 @@ app.addEventListener("click", async (event) => {
     startSession({ ids: ui.session.replayIds, mode: ui.session.mode });
     return;
   }
+  if (action === "copy-code") {
+    const code = ensureCode();
+    try {
+      await navigator.clipboard.writeText(code);
+      const note = document.querySelector("#sync-note");
+      if (note) note.textContent = "Code kopiert.";
+    } catch {
+      const node = document.querySelector("#sync-code");
+      if (node) {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      const note = document.querySelector("#sync-note");
+      if (note) note.textContent = "Markier den Code und kopiere ihn.";
+    }
+    return;
+  }
+  if (action === "adopt-code") {
+    const value = document.querySelector("#sync-input")?.value || "";
+    const note = document.querySelector("#sync-note");
+    try {
+      await adoptCode(value);
+      const state = syncStatus().state;
+      ui.message = state === "synchronisiert"
+        ? "Code übernommen. Der Lernstand ist abgeglichen."
+        : state === "offline"
+          ? "Code gespeichert. Abgleich folgt, sobald eine Verbindung da ist."
+          : "Code gespeichert. Der Abgleich ist fehlgeschlagen.";
+      render({ scroll: false });
+    } catch (error) {
+      if (note) {
+        note.textContent = error?.code === "kurz"
+          ? "Der Code ist zu kurz. Er braucht mindestens 20 Zeichen."
+          : "Der Code konnte nicht übernommen werden.";
+      }
+    }
+    return;
+  }
   if (action === "export") {
     const blob = new Blob([exportProgress()], { type: "application/json" });
     const link = document.createElement("a");
@@ -823,6 +880,13 @@ app.addEventListener("input", (event) => {
   }
 });
 
+app.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && event.target.id === "sync-input") {
+    event.preventDefault();
+    document.querySelector("[data-action='adopt-code']")?.click();
+  }
+});
+
 async function init() {
   try {
     const data = await loadCatalog();
@@ -832,6 +896,21 @@ async function init() {
     registerSW();
     return;
   }
+  setSyncUiHook(() => {
+    if (ui.view === "study" || ui.view === "summary") return;
+    const screen = document.querySelector(".screen");
+    const top = screen ? screen.scrollTop : 0;
+    const input = document.querySelector("#sync-input");
+    const value = input ? input.value : null;
+    render({ scroll: false });
+    const again = document.querySelector(".screen");
+    if (again) again.scrollTop = top;
+    if (value != null) {
+      const field = document.querySelector("#sync-input");
+      if (field) field.value = value;
+    }
+  });
+  startSync();
   window.addEventListener("hashchange", applyRoute);
   applyRoute();
   registerSW();
