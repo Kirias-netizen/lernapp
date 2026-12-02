@@ -11,7 +11,7 @@ import {
   resetProgress,
   BOX_INTERVAL_DAYS,
 } from "./progress.js";
-import { gradeOffeneFrage, BESTANDEN_AB } from "./grader.js";
+import { gradeMitKi, gradeOffeneFrage, BESTANDEN_AB, GRADE_TIMEOUT_MS, GradeError } from "./grader.js";
 import { lueckenStand, lueckenAbschnitte } from "./luecken.js";
 import { adoptCode, ensureCode, setSyncUiHook, startSync, syncStatus } from "./sync.js";
 
@@ -87,6 +87,10 @@ function freshPhase() {
     revealed: false,
     ticks: [],
     committed: false,
+    ki: null,
+    kiResult: null,
+    kiError: "",
+    abort: null,
   };
 }
 
@@ -161,6 +165,66 @@ function nextCard() {
   session.index += 1;
   session.phase = freshPhase();
   render();
+}
+
+async function pruefenMitKi() {
+  const session = ui.session;
+  const card = currentCard();
+  if (!session || card.typ !== "offen" || session.phase.ki === "loading" || session.phase.revealed) return;
+  const phase = session.phase;
+  const cardId = card.id;
+  phase.abort?.();
+  const controller = new AbortController();
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, GRADE_TIMEOUT_MS);
+  phase.abort = () => {
+    clearTimeout(timer);
+    controller.abort();
+  };
+  phase.ki = "loading";
+  phase.kiError = "";
+  render();
+  try {
+    const result = await gradeMitKi({
+      frage: card.frage,
+      musterloesung: card.antwort,
+      kernpunkte: card.bewertung || [],
+      antwort: phase.offenText,
+      signal: controller.signal,
+    });
+    if (!ui.session || currentCard()?.id !== cardId || ui.session.phase !== phase) return;
+    phase.ki = "ok";
+    phase.kiResult = result;
+    phase.kiError = "";
+    phase.revealed = true;
+    phase.ticks = (card.bewertung || []).map((_, index) => result.erfuellt.includes(index));
+    render();
+  } catch (error) {
+    if (!ui.session || currentCard()?.id !== cardId || ui.session.phase !== phase) return;
+    if (error?.name === "AbortError" && !timedOut) {
+      if (ui.session?.phase === phase) {
+        phase.ki = null;
+        if (ui.view === "study") render();
+      }
+      return;
+    }
+    phase.ki = "error";
+    phase.revealed = false;
+    if (timedOut) {
+      phase.kiError = "Das hat zu lange gedauert. Versuch es noch einmal oder hake selbst ab.";
+    } else if (error instanceof GradeError) {
+      phase.kiError = error.message;
+    } else {
+      phase.kiError = "Die KI-Prüfung hat nicht geklappt. Du kannst die Kernpunkte selbst abhaken.";
+    }
+    render();
+  } finally {
+    clearTimeout(timer);
+    if (ui.session?.phase === phase) phase.abort = null;
+  }
 }
 
 async function finishOpenIfNeeded() {
@@ -397,34 +461,10 @@ function renderStudy() {
       actions = `<button type="button" class="primary" data-action="grade-mc" ${phase.picked.length ? "" : "disabled"}>Antwort prüfen</button>`;
     }
   } else {
-    if (!phase.revealed) {
-      body = `<p class="label">Frage</p>
-        <h2 class="frage">${esc(card.frage)}</h2>
-        <label class="field">Deine Antwort
-          <textarea id="offen-text" placeholder="Schreib hier deine Antwort …">${esc(phase.offenText)}</textarea>
-        </label>`;
-      actions = `<button type="button" class="primary" data-action="reveal">Vergleichen</button>`;
-    } else {
-      const ticks = phase.ticks || [];
-      const punkte = ticks.filter(Boolean).length;
-      const checks = (card.bewertung || []).map((punkt, index) => {
-        return `<li><label class="check"><input class="tick" type="checkbox" data-i="${index}" ${ticks[index] ? "checked" : ""}><span>${esc(punkt)}</span></label></li>`;
-      }).join("");
-      const eigene = phase.offenText.trim()
-        ? esc(phase.offenText)
-        : "Du hast nichts eingetragen.";
-      body = `<p class="label">Frage</p>
-        <h2 class="frage">${esc(card.frage)}</h2>
-        <h2 class="checks-head">Deine Antwort</h2>
-        <p class="user-answer">${eigene}</p>
-        <h2>Musterlösung</h2>
-        <p class="antwort">${esc(card.antwort)}</p>
-        <h2 class="checks-head" id="kernpunkte">Kernpunkte</h2>
-        <p class="hint">Hake ab, was du getroffen hast. Ab ${Math.round(BESTANDEN_AB * 100)} % gilt die Karte als gewusst.</p>
-        <ul class="checks">${checks}</ul>
-        <p class="score" aria-live="polite">${punkte} von ${ticks.length} Punkten</p>`;
-      actions = `<button type="button" class="primary" data-action="next">Weiter</button>`;
-    }
+    const offen = renderOffen(card, phase);
+    body = offen.body;
+    actions = offen.actions;
+    if (offen.banner) banner = offen.banner;
   }
 
   return `<div class="study">
@@ -448,6 +488,66 @@ function renderStudy() {
     </div>
     ${actions ? `<div class="${actionClass}">${actions}</div>` : ""}
   </div>`;
+}
+
+function renderOffen(card, phase) {
+  const kernpunkte = card.bewertung || [];
+  const ticks = phase.ticks || [];
+  const eigene = phase.offenText.trim() ? esc(phase.offenText) : "Du hast nichts eingetragen.";
+  const checks = kernpunkte.map((punkt, index) => {
+    return `<li><label class="check"><input class="tick" type="checkbox" data-i="${index}" ${ticks[index] ? "checked" : ""}><span>${esc(punkt)}</span></label></li>`;
+  }).join("");
+  const punkte = ticks.filter(Boolean).length;
+  const laenge = phase.offenText.trim().length;
+  const kiBereit = laenge >= 3 && laenge <= 4000;
+
+  if (!phase.revealed) {
+    const hinweis = laenge > 0 && laenge < 3
+      ? `<p class="hint">Schreib mindestens 3 Zeichen, dann kann die KI prüfen.</p>`
+      : `<p class="hint">Die KI prüft nur, wenn du auf den Knopf tippst. Vergleichen zeigt die Musterlösung ohne KI.</p>`;
+    const wartet = phase.ki === "loading";
+    const body = `<p class="label">Frage</p>
+      <h2 class="frage">${esc(card.frage)}</h2>
+      <label class="field">Deine Antwort
+        <textarea id="offen-text" placeholder="Schreib hier deine Antwort …" ${wartet ? "disabled" : ""}>${esc(phase.offenText)}</textarea>
+      </label>
+      ${wartet ? `<p class="hint" aria-live="polite">Die KI liest deine Antwort. Das kann einen Moment dauern.</p>` : hinweis}`;
+    const actions = wartet
+      ? `<button type="button" class="primary" disabled>Wird geprüft …</button>`
+      : `<button type="button" class="primary" data-action="ki" ${kiBereit ? "" : "disabled"}>${phase.ki === "error" ? "Nochmal versuchen" : "Mit KI prüfen"}</button>
+         <button type="button" class="secondary" data-action="reveal">Vergleichen</button>`;
+    const banner = phase.ki === "error" && phase.kiError
+      ? `<p class="banner is-bad" id="ki-fehler">${esc(phase.kiError)}</p>`
+      : "";
+    return { body, actions, banner };
+  }
+
+  const ki = phase.kiResult;
+  const kiBlock = ki ? `<div class="ki-score" id="ki-ergebnis">
+      <span>KI-Einschätzung</span>
+      <strong>${esc(ki.score)}</strong>
+      <span>von 100</span>
+    </div>
+    <p class="ki-feedback">${esc(ki.feedback)}</p>
+    ${ki.fehlt.length ? `<h2 class="checks-head">Das fehlt noch</h2><ul class="ki-fehlt">${ki.fehlt.map((punkt) => `<li>${esc(punkt)}</li>`).join("")}</ul>` : ""}` : "";
+  const checkHint = ki
+    ? "Die KI hat abgehakt, was sie erkannt hat. Du kannst das ändern."
+    : "Hake ab, was du getroffen hast.";
+  const kernBlock = `<h2 class="checks-head" id="kernpunkte">Kernpunkte</h2>
+    <p class="hint">${checkHint} Ab ${Math.round(BESTANDEN_AB * 100)} % gilt die Karte als gewusst.</p>
+    <ul class="checks">${checks}</ul>
+    <p class="score" aria-live="polite">${punkte} von ${ticks.length} Punkten</p>`;
+  const frageBlock = `<p class="label">Frage</p><h2 class="frage">${esc(card.frage)}</h2>`;
+  const musterloesung = `<h2>Musterlösung</h2><p class="antwort">${esc(card.antwort)}</p>`;
+  const eigeneBlock = `<h2 class="checks-head">Deine Antwort</h2><p class="user-answer">${eigene}</p>`;
+  const body = ki
+    ? `${kiBlock}${kernBlock}${frageBlock}${musterloesung}${eigeneBlock}`
+    : `${frageBlock}${eigeneBlock}${musterloesung}${kernBlock}`;
+  return {
+    body,
+    actions: `<button type="button" class="primary" data-action="next">Weiter</button>`,
+    banner: "",
+  };
 }
 
 function renderSummary() {
@@ -705,6 +805,7 @@ app.addEventListener("click", async (event) => {
     return;
   }
   if (action === "back") {
+    ui.session?.phase?.abort?.();
     location.hash = "#/";
     return;
   }
@@ -744,10 +845,18 @@ app.addEventListener("click", async (event) => {
     return;
   }
   if (action === "reveal") {
-    const card = currentCard();
-    ui.session.phase.revealed = true;
-    ui.session.phase.ticks = (card.bewertung || []).map(() => false);
+    const phase = ui.session.phase;
+    phase.abort?.();
+    phase.ki = null;
+    phase.kiResult = null;
+    phase.kiError = "";
+    phase.revealed = true;
+    if (!phase.ticks.length) phase.ticks = (currentCard().bewertung || []).map(() => false);
     render();
+    return;
+  }
+  if (action === "ki") {
+    await pruefenMitKi();
     return;
   }
   if (action === "next") {
@@ -877,6 +986,11 @@ app.addEventListener("change", (event) => {
 app.addEventListener("input", (event) => {
   if (event.target.id === "offen-text" && ui.session) {
     ui.session.phase.offenText = event.target.value;
+    const button = document.querySelector("[data-action='ki']");
+    if (button && ui.session.phase.ki !== "loading") {
+      const length = event.target.value.trim().length;
+      button.disabled = length < 3 || length > 4000;
+    }
   }
 });
 

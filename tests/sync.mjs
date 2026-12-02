@@ -120,7 +120,7 @@ try {
     return !!(reg && reg.active && reg.active.state === "activated");
   }, null, { timeout: 15000 });
   const swText = await (await pageA.request.get(`${base}sw.js`)).text();
-  if (!swText.includes('const CACHE_VERSION = "3"')) throw new Error("Cache-Version nicht erhöht");
+  if (!swText.includes('const CACHE_VERSION = "4"')) throw new Error("Cache-Version nicht erhöht");
   if (!swText.includes("supabase.co")) throw new Error("Service Worker lässt Supabase nicht aus");
 
   await learnOne(pageA);

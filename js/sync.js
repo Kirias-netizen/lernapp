@@ -1,8 +1,5 @@
 import { getPayload, mergeRemote, onProgressChange } from "./progress.js";
-
-// Öffentlicher Supabase-Anon-Key, absichtlich im Frontend. Zugriff nur über die RPCs.
-const SUPABASE_URL = "https://pdhdzilewcizrnidstln.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBkaGR6aWxld2NpenJuaWRzdGxuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNDQxODAsImV4cCI6MjExMTcyMDE4MH0.tRYjGkf-51Lz22G0evTaQPGeBAPT4uv-HNAzaYR-4Gc";
+import { SUPABASE_KEY, SUPABASE_URL } from "./config.js";
 
 const CODE_KEY = "lernapp.sync.v1";
 const ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789";
