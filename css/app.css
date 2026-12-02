@@ -1,41 +1,43 @@
 :root {
   color-scheme: light;
-  --bg: #efeae1;
-  --bg-elev: #fbf8f2;
-  --ink: #1d1a16;
-  --muted: #5c564c;
-  --line: #e0d5c6;
-  --accent: #1f4d38;
-  --accent-2: #2d6a4f;
-  --on-accent: #f7f3ea;
-  --gold: #8a6a2f;
-  --bad: #8c2e28;
-  --bad-soft: #f8e6e2;
-  --good: #1b663f;
-  --good-soft: #e3f3e8;
-  --shadow: 0 8px 24px rgba(48, 36, 18, 0.06);
-  --radius: 18px;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --serif: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --bg: #f2f2f7;
+  --bg-elev: #ffffff;
+  --ink: #000000;
+  --muted: #636366;
+  --line: rgba(60, 60, 67, 0.14);
+  --fill: #e5e5ea;
+  --accent: #000000;
+  --accent-2: #000000;
+  --on-accent: #ffffff;
+  --gold: #636366;
+  --bad: #d70015;
+  --bad-soft: #fdeceb;
+  --good: #1f7a34;
+  --good-soft: #e7f8ec;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 28px rgba(0, 0, 0, 0.05);
+  --radius: 16px;
+  --sans: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+  --serif: var(--sans);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #131512;
-    --bg-elev: #1d201c;
-    --ink: #f4efe6;
-    --muted: #b7aea2;
-    --line: #33382f;
-    --accent: #9dccb0;
-    --accent-2: #b7ddc6;
-    --on-accent: #132019;
-    --gold: #e0c48a;
-    --bad: #f0aaa3;
-    --bad-soft: #3a2422;
-    --good: #9ed6b4;
-    --good-soft: #173028;
-    --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    --bg: #000000;
+    --bg-elev: #1c1c1e;
+    --ink: #ffffff;
+    --muted: #98989d;
+    --line: #38383a;
+    --fill: #2c2c2e;
+    --accent: #ffffff;
+    --accent-2: #ffffff;
+    --on-accent: #000000;
+    --gold: #98989d;
+    --bad: #ff453a;
+    --bad-soft: #3a1514;
+    --good: #30d158;
+    --good-soft: #0f2e18;
+    --shadow: none;
   }
 }
 
@@ -54,8 +56,14 @@ button, a, input, select, textarea { touch-action: manipulation; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
+}
+button, .chip, .mode, .option, .course, .tab, .weak-row {
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+}
+button:active, .course:active, .option:active, .chip:active, .mode:active, .weak-row:active {
+  transform: scale(0.985);
 }
 #app {
   height: 100dvh;
@@ -86,16 +94,17 @@ button { cursor: pointer; }
 .hero { margin-bottom: 18px; }
 .brand {
   margin: 0;
-  color: var(--gold);
+  color: var(--muted);
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 h1 {
   margin: 2px 0 0;
   font-size: 34px;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
 }
 .lede, .hint, .fine {
   color: var(--muted);
@@ -105,9 +114,11 @@ h1 {
 .fine { font-size: 14px; line-height: 1.4; }
 
 .sec {
-  margin: 18px 0 8px;
-  font-size: 15px;
-  font-weight: 700;
+  margin: 22px 4px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--muted);
 }
 
 .courses, .stack { display: grid; gap: 10px; }
@@ -123,12 +134,15 @@ h1 {
   width: 100%;
   text-align: left;
   background: var(--bg-elev);
-  border: 2px solid transparent;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 14px 14px 12px;
+  padding: 16px 16px 14px;
   box-shadow: var(--shadow);
 }
-.course[aria-pressed="true"] { border-color: var(--accent); }
+.course[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink), var(--shadow);
+}
 .course-top, .row {
   display: flex;
   justify-content: space-between;
@@ -162,8 +176,8 @@ h1 {
 }
 .chip, .mode {
   min-height: 48px;
-  border: 1px solid var(--line);
-  background: var(--bg);
+  border: 0;
+  background: var(--fill);
   padding: 10px 14px;
   font-weight: 600;
 }
@@ -204,18 +218,18 @@ textarea {
   color: var(--on-accent);
 }
 .secondary, .ghost {
-  border: 1px solid var(--line);
-  background: transparent;
+  border: 0;
+  background: var(--fill);
   color: var(--ink);
   font-weight: 600;
 }
 .danger {
   border: 0;
-  background: var(--bad);
+  background: #ff3b30;
   color: #fff;
 }
 @media (prefers-color-scheme: dark) {
-  .danger { color: #2a1210; }
+  .danger { background: #ff453a; color: #fff; }
 }
 .no {
   border: 0;
@@ -294,9 +308,14 @@ button:disabled, .primary:disabled {
 .study-card {
   background: var(--bg-elev);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px 16px 14px;
+  border-radius: 20px;
+  padding: 18px 16px 14px;
   box-shadow: var(--shadow);
+  animation: rise 0.28s ease;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 .kicker { margin: 0; font-size: 13px; font-weight: 700; }
 .thema {
@@ -310,12 +329,17 @@ button:disabled, .primary:disabled {
   font-weight: 700;
 }
 .frage, .antwort {
-  font-family: var(--serif);
+  font-family: var(--sans);
   margin: 0;
   overflow-wrap: anywhere;
 }
-.frage { font-size: 22px; line-height: 1.3; }
-.antwort, .user-answer, .erklaerung p { font-size: 18px; line-height: 1.4; white-space: pre-wrap; }
+.frage {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+.antwort, .user-answer, .erklaerung p { font-size: 17px; line-height: 1.45; white-space: pre-wrap; }
 .pill {
   display: inline-block;
   margin: 0 0 8px;
@@ -549,9 +573,9 @@ summary { min-height: 44px; display: flex; align-items: center; font-weight: 700
   background: currentColor;
 }
 .sync-pill[data-state="synchronisiert"] { color: var(--good); }
-.sync-pill[data-state="offline"] { color: var(--gold); }
+.sync-pill[data-state="offline"] { color: var(--muted); }
 .sync-pill[data-state="fehler"] { color: var(--bad); }
-.sync-pill[data-state="laeuft"] { color: var(--accent); }
+.sync-pill[data-state="laeuft"] { color: var(--ink); }
 
 .modal {
   position: fixed;
@@ -576,5 +600,5 @@ summary { min-height: 44px; display: flex; align-items: center; font-weight: 700
 .file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 @media (prefers-reduced-motion: reduce) {
-  * { scroll-behavior: auto !important; transition: none !important; }
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }

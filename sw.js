@@ -1,5 +1,5 @@
 // CACHE_VERSION hochzählen, wenn sich die App oder der Katalog ändert.
-const CACHE_VERSION = "2";
+const CACHE_VERSION = "3";
 const CACHE = `lernapp-${CACHE_VERSION}`;
 
 const ASSETS = [
