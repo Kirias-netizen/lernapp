@@ -449,6 +449,42 @@ button:disabled, .primary:disabled {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
+.ki-score {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 14px;
+  padding: 14px 16px 12px;
+  border-radius: 16px;
+  background: var(--fill);
+}
+.ki-score strong {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.ki-score span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ki-feedback {
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.ki-fehlt {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ki-fehlt li {
+  color: var(--bad);
+  font-size: 15px;
+  line-height: 1.35;
+}
 
 .block {
   background: var(--bg-elev);
