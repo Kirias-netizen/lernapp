@@ -4428,6 +4428,524 @@
          }
         }
        ]
+      },
+      {
+       "id": "e-geschaeftsmodell",
+       "name": "Geschäftsmodelle, Patterns und Strategie",
+       "karten": [
+        {
+         "id": "e-geschaeftsmodell-01",
+         "typ": "karteikarte",
+         "frage": "Wie definiert Osterwalder/Pigneur ein Geschäftsmodell, und welche drei Wertfragen nennt die Vorlesung dazu?",
+         "antwort": "„A business model describes the rationale of how an organization creates, delivers, and captures value.“ (Osterwalder/Pigneur 2010). Dazu gehören: Create value – welches Problem lösen wir, und für wen? Deliver value – wie erreicht das Angebot die Kunden? Capture value – wer zahlt, wie viel und wie oft?",
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 7
+         }
+        },
+        {
+         "id": "e-geschaeftsmodell-02",
+         "typ": "offen",
+         "frage": "Erläutern Sie das „Magic Triangle“ nach Gassmann/Frankenberger/Choudury und wann eine Geschäftsmodellinnovation vorliegt.",
+         "antwort": "Das Magic Triangle (Business Model Navigator, St. Gallen) hat vier Dimensionen: Who? – Zielkunden: Wer sind unsere Zielkunden? What? – Value Proposition: Was bieten wir den Kunden? How? – Wertschöpfungskette: Wie liefern wir das Angebot? Value? – Gewinnmechanismus: Warum ist das Modell profitabel? Wenn zwei der vier Dimensionen verändert werden, bedeutet das eine Innovation des Geschäftsmodells.",
+         "bewertung": [
+          "Vier Dimensionen: Who, What, How, Value",
+          "Who = Zielkunden",
+          "What = Value Proposition",
+          "How = Wertschöpfungskette",
+          "Value = Gewinnmechanismus",
+          "Änderung von zwei der vier Dimensionen = Geschäftsmodellinnovation"
+         ],
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 8
+         }
+        },
+        {
+         "id": "e-geschaeftsmodell-03",
+         "typ": "mc",
+         "frage": "Was zeigt das Folienbeispiel Kaffee im Handel gegenüber Nespresso?",
+         "optionen": [
+          "Derselbe Rohstoff, aber ein anderes Geschäftsmodell: Der Gewinnmechanismus bestimmt Marge und Wettbewerbsvorteil (Handel ca. 14 €/kg, Nespresso ca. 80 €/kg, rund das Fünffache).",
+          "Nespresso ist günstiger, weil der Rohstoff besser ist.",
+          "Die Marge hängt nur vom Rohstoffpreis ab, nicht vom Geschäftsmodell.",
+          "Im Handel liegt der Preis bei ca. 80 € je kg, bei Nespresso bei ca. 14 € je kg."
+         ],
+         "richtig": [
+          0
+         ],
+         "antwort": "Richtig: Derselbe Rohstoff, aber ein anderes Geschäftsmodell: Der Gewinnmechanismus bestimmt Marge und Wettbewerbsvorteil (Handel ca. 14 €/kg, Nespresso ca. 80 €/kg, rund das Fünffache).",
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 9
+         }
+        },
+        {
+         "id": "e-geschaeftsmodell-04",
+         "typ": "karteikarte",
+         "frage": "Welche typischen Geschäftsmodelle nennt die Vorlesung (Logik und Beispiel)?",
+         "antwort": "Advertising: kostenloses Angebot, Werbetreibende zahlen (Google, Meta). Auction: Preis durch Gebote (eBay, Catawiki). Bricks and clicks: Filialen und Onlineshop kombiniert (Apple, IKEA). Franchise: bewährtes Konzept gegen Lizenzgebühr (McDonald's, Fressnapf). Freemium: Basisversion kostenlos, Premium kostenpflichtig (Spotify, Dropbox). Low cost: minimales Angebot zu niedrigem Preis (Ryanair, Aldi). Direct-to-consumer manufacturer: Produktion und Vertrieb aus einer Hand (Apple, Tesla). Peer-to-peer: Plattform verbindet Privatpersonen (Airbnb, Vinted). Razor and blade: Basisprodukt günstig, Verbrauchsmaterial teuer (Nespresso, HP). Subscription: wiederkehrende Gebühr für laufenden Zugang (Netflix, HelloFresh). Traditional retail: Einkauf und Weiterverkauf mit Marge (dm, MediaMarkt). Quelle der Folie: Barringer/Ireland (2019), Kapitel 4; Beispiele aktualisiert.",
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 10
+         }
+        },
+        {
+         "id": "e-geschaeftsmodell-05",
+         "typ": "mc",
+         "frage": "Was kennzeichnet laut Folie das Muster „Razor and blade“ (auch bait and hook)?",
+         "optionen": [
+          "Basisprodukt günstig, Verbrauchsmaterial teuer; Beispiele u. a. Nespresso und HP.",
+          "Grundversion kostenlos, Premium kostenpflichtig.",
+          "Wiederkehrende Gebühr für laufenden Zugang zu einem Dienst.",
+          "Der Preis wird ausschließlich durch Gebote gesetzt."
+         ],
+         "richtig": [
+          0
+         ],
+         "antwort": "Richtig: Basisprodukt günstig, Verbrauchsmaterial teuer; Beispiele u. a. Nespresso und HP.",
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 10
+         }
+        },
+        {
+         "id": "e-geschaeftsmodell-06",
+         "typ": "karteikarte",
+         "frage": "Welche disruptiven Geschäftsmodelle nennt die Vorlesung als Beispiele?",
+         "antwort": "Dell (Direct Sales): Kunden konfigurieren den PC selbst und kaufen direkt beim Hersteller, ohne Handel. Salesforce (SaaS): Software läuft in der Cloud und ist von überall per Subscription nutzbar. Google (Search Ads): Werbetreibende schalten Textanzeigen genau dann, wenn Nutzer nach dem Produkt suchen. Uber/Lyft (Brokerage): Eine App verbindet Fahrgäste mit privaten Fahrern. Quelle: Barringer/Ireland (2019), Kapitel 4.",
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 12
+         }
+        },
+        {
+         "id": "e-geschaeftsmodell-07",
+         "typ": "karteikarte",
+         "frage": "Welche drei strategischen Disziplinen nennt die Folie „Defining strategy“, und was ist die Faustregel?",
+         "antwort": "Cost leadership / Operational Excellence: bester Preis durch effiziente Prozesse (Beispiele Ryanair, Aldi). Product leadership / Differentiation: das beste oder innovativste Produkt (Apple, Dyson). Customer intimacy / Focus: maßgeschneiderte Lösungen für eine Nische (z. B. spezialisierte Agenturen). Faustregel: In einer Disziplin exzellent sein und in den anderen den Marktstandard erfüllen. Quellen: Burns (2019); Treacy/Wiersema (1993).",
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 19
+         }
+        },
+        {
+         "id": "e-geschaeftsmodell-08",
+         "typ": "mc",
+         "frage": "Welche Aussage zu Frameworks und Canvas trifft laut Folie zu?",
+         "optionen": [
+          "Ein Canvas ersetzt den Businessplan vollständig.",
+          "Ein Canvas ersetzt keinen Businessplan, macht ihn aber besser; Frameworks helfen u. a., Annahmen zu testen und die Verbindungen der Bausteine zu verstehen.",
+          "Frameworks ersetzen die Prüfung kritischer Annahmen zu Preis, Absatz und Kosten.",
+          "Mit einem Canvas darf man etablierte Modelle nicht vergleichen."
+         ],
+         "richtig": [
+          1
+         ],
+         "antwort": "Richtig: Ein Canvas ersetzt keinen Businessplan, macht ihn aber besser; Frameworks helfen u. a., Annahmen zu testen und die Verbindungen der Bausteine zu verstehen.",
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 20
+         }
+        }
+       ]
+      },
+      {
+       "id": "e-canvas",
+       "name": "Business Model Canvas (Bausteine)",
+       "karten": [
+        {
+         "id": "e-canvas-01",
+         "typ": "karteikarte",
+         "frage": "Wozu dient der Business Model Canvas laut Vorlesung?",
+         "antwort": "Neun Bausteine beschreiben ein Geschäftsmodell auf einer Seite. Vier Bereiche: Kunden, Angebot, Infrastruktur, Finanzen. Für neue und bestehende Unternehmen: Modelle gestalten oder analysieren. Gemeinsame Sprache: Annahmen sichtbar machen und im Team diskutieren. Quelle: Osterwalder/Pigneur (2010): Business Model Generation.",
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 14
+         }
+        },
+        {
+         "id": "e-canvas-02",
+         "typ": "offen",
+         "frage": "Nennen Sie die neun Bausteine des Business Model Canvas in der empfohlenen Reihenfolge und je eine Leitfrage der Vorlesung.",
+         "antwort": "Die Zahlen auf der Folie geben die empfohlene Reihenfolge an (Osterwalder/Pigneur 2010): 1 Customer Segments – Für wen schaffen wir Wert? Wer sind unsere wichtigsten Kunden? 2 Value Propositions – Welches Problem lösen wir? Welchen Nutzen stiften wir? 3 Channels – Wie erreichen wir unsere Kunden? 4 Customer Relationships – Welche Beziehung erwarten die Kunden? 5 Revenue Streams – Wofür und wie zahlen die Kunden? 6 Key Resources – Was brauchen wir, um zu liefern? 7 Key Activities – Worin müssen wir besonders gut sein? 8 Key Partners – Wer unterstützt uns? Welche Ressourcen kommen von Partnern? 9 Cost Structure – Welche Kosten zählen am meisten? Welche Aktivitäten und Ressourcen sind am teuersten?",
+         "bewertung": [
+          "Reihenfolge 1–9: Segments, Value Propositions, Channels, Relationships, Revenue, Resources, Activities, Partners, Cost Structure",
+          "Die Zahlen markieren die empfohlene Reihenfolge",
+          "Je Baustein eine passende Leitfrage der Folie"
+         ],
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 15
+         }
+        },
+        {
+         "id": "e-canvas-03",
+         "typ": "karteikarte",
+         "frage": "Welche Umweltkräfte umgeben den Canvas laut Folie zur Environment Analysis?",
+         "antwort": "Market forces: Segmente, Bedürfnisse, Wechselkosten, Attraktivität der Erlöse. Industry forces: Wettbewerber, neue Anbieter, Substitute, Lieferanten. Key trends: Technologie, Regulierung, Gesellschaft, Sozioökonomie. Macroeconomic forces: globaler Markt, Kapitalmärkte, Rohstoffe, Infrastruktur. In der Mitte steht das eigene Geschäftsmodell (Canvas). Quelle: Osterwalder/Pigneur (2010); Strategyzer.",
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 18
+         }
+        },
+        {
+         "id": "e-canvas-04",
+         "typ": "offen",
+         "frage": "Wann bilden Kundengruppen laut Canvas-Quelle eigene Customer Segments?",
+         "antwort": "Kundengruppen gelten als eigene Segmente, wenn: ihre Bedürfnisse ein eigenes Angebot erfordern und rechtfertigen; sie über andere Distributionskanäle erreicht werden; sie andere Arten von Beziehungen brauchen; sie deutlich unterschiedliche Profitabilitäten haben; oder sie bereit sind, für andere Aspekte des Angebots zu zahlen. Der Baustein definiert die Gruppen von Personen oder Organisationen, die ein Unternehmen erreichen und bedienen will; ohne (profitable) Kunden überlebt kein Unternehmen lange. Ein Unternehmen muss bewusst entscheiden, welche Segmente es bedient und welche es ignoriert.",
+         "bewertung": [
+          "Eigenes Angebot nötig/gerechtfertigt",
+          "Andere Distributionskanäle",
+          "Andere Beziehungsarten",
+          "Deutlich unterschiedliche Profitabilität",
+          "Zahlungsbereitschaft für andere Angebotsaspekte",
+          "Bewusste Entscheidung: welche Segmente bedienen, welche ignorieren"
+         ],
+         "source": {
+          "file": "CANVAS_Building_Blocks.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 5
+         }
+        },
+        {
+         "id": "e-canvas-05",
+         "typ": "offen",
+         "frage": "Welche Typen von Customer Segments unterscheidet die Canvas-Quelle? Erläutern Sie jeden Typ kurz mit dem genannten Beispiel.",
+         "antwort": "Mass market: Es wird nicht zwischen Segmenten unterschieden; Value Proposition, Kanäle und Kundenbeziehungen zielen auf eine große Gruppe mit weitgehend ähnlichen Bedürfnissen (häufig in der Unterhaltungselektronik). Niche market: spezialisierte Segmente; Angebot, Kanäle und Beziehungen sind auf deren Anforderungen zugeschnitten (z. B. Autozulieferer, die stark von großen Autoherstellern abhängen). Segmented: Marktsegmente mit leicht unterschiedlichen Bedürfnissen (Beispiel Credit Suisse: Retail-Kunden mit Vermögen bis 100.000 US-$ vs. vermögende Kunden über 500.000 US-$ Nettovermögen; auch Micro Precision Systems mit drei Segmenten). Diversified: zwei unabhängige Segmente mit sehr unterschiedlichen Bedürfnissen (Amazon ab 2006: Handel plus Cloud-Computing für Web-Unternehmen; gemeinsame IT-Infrastruktur). Multi-sided platforms (oder multi-sided markets): zwei oder mehr voneinander abhängige Segmente (Kreditkartenunternehmen: Karteninhaber und Händler; Gratiszeitung: Leserschaft und Werbetreibende).",
+         "bewertung": [
+          "Mass market",
+          "Niche market",
+          "Segmented (Credit-Suisse-Beispiel)",
+          "Diversified (Amazon Cloud 2006)",
+          "Multi-sided platforms (Kreditkarte oder Gratiszeitung)"
+         ],
+         "source": {
+          "file": "CANVAS_Building_Blocks.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 6
+         }
+        },
+        {
+         "id": "e-canvas-06",
+         "typ": "offen",
+         "frage": "Wodurch schafft eine Value Proposition laut Canvas-Quelle Wert, und welche Elemente der nicht erschöpfenden Liste können dazu beitragen?",
+         "antwort": "Eine Value Proposition schafft Wert für ein Kundensegment durch eine eigene Mischung von Elementen, die dessen Bedürfnissen entsprechen. Werte können quantitativ sein (z. B. Preis, Servicegeschwindigkeit) oder qualitativ (z. B. Design, Kundenerlebnis). Die Quelle nennt als nicht erschöpfende Liste u. a.: Newness, Performance, Customization, „Getting the job done“, Design, Brand/status, Price, Cost reduction, Risk reduction, Accessibility und Convenience/usability. Beispiele der Quelle: Mobiltelefone (Newness), Rolls-Royce trennt Fertigung/Service der Triebwerke vom Betrieb der Airline („Getting the job done“), Salesforce als gehostetes CRM (Cost reduction), iPod/iTunes (Convenience/usability).",
+         "bewertung": [
+          "Quantitative vs. qualitative Werte",
+          "Liste ist nicht erschöpfend",
+          "Mehrere Elemente korrekt genannt (z. B. Newness, Performance, Customization, Price, Cost/Risk reduction, Accessibility, Convenience)",
+          "Mindestens ein korrektes Beispiel der Quelle"
+         ],
+         "source": {
+          "file": "CANVAS_Building_Blocks.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 8
+         }
+        },
+        {
+         "id": "e-canvas-07",
+         "typ": "offen",
+         "frage": "Welche fünf Channel-Phasen nennt die Canvas-Quelle, und worin unterscheiden sich eigene und Partnerkanäle?",
+         "antwort": "Die fünf Phasen sind: 1. Awareness (Bekanntheit für Produkte und Services schaffen), 2. Evaluation (Kunden bei der Bewertung der Value Proposition unterstützen), 3. Purchase (Kauf ermöglichen), 4. Delivery (Value Proposition ausliefern), 5. After sales (Betreuung nach dem Kauf). Ein Kanal kann einige oder alle Phasen abdecken. Unterschieden werden direkte und indirekte sowie eigene (owned) und Partnerkanäle. Eigene Kanäle können direkt sein (eigene Vertriebsmannschaft, Website) oder indirekt (eigene Retail-Stores). Partnerkanäle sind indirekt (Großhandel, Partner-Retail, partnerbetriebene Websites). Partnerkanäle führen zu niedrigeren Margen, erweitern aber die Reichweite und nutzen Stärken der Partner. Eigene, besonders direkte Kanäle haben höhere Margen, sind aber teuer aufzubauen und zu betreiben. Es gilt, die Typen auszubalancieren.",
+         "bewertung": [
+          "Fünf Phasen: Awareness, Evaluation, Purchase, Delivery, After sales",
+          "Direct vs. indirect sowie owned vs. partner",
+          "Partnerkanäle: niedrigere Margen, mehr Reichweite",
+          "Eigene/direkte Kanäle: höhere Margen, höhere Kosten"
+         ],
+         "source": {
+          "file": "CANVAS_Building_Blocks.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 12
+         }
+        },
+        {
+         "id": "e-canvas-08",
+         "typ": "karteikarte",
+         "frage": "Welche Kategorien von Customer Relationships unterscheidet die Canvas-Quelle?",
+         "antwort": "Mehrere Kategorien können in einem Segment nebeneinander bestehen: Personal assistance (menschliche Interaktion, z. B. am Point of Sale, Callcenter, E-Mail). Dedicated personal assistance (feste Betreuerin/Betreuer für einzelne Kunden, intensivste Form; z. B. Private Banking, Key-Account-Manager). Self-service (keine direkte Beziehung, der Anbieter stellt nur die Mittel zur Selbstbedienung bereit). Automated services (verfeinerte Selbstbedienung, z. B. persönliche Profile und Empfehlungen). Communities (Nutzergemeinschaften, Austausch und besseres Kundenverständnis; Beispiel GlaxoSmithKline mit alli). Co-creation (Kunden wirken an der Wertschöpfung mit, z. B. Amazon-Rezensionen, YouTube-Inhalte).",
+         "source": {
+          "file": "CANVAS_Building_Blocks.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 14
+         }
+        },
+        {
+         "id": "e-canvas-09",
+         "typ": "karteikarte",
+         "frage": "Welche Wege zur Erlösgenerierung nennt die Canvas-Quelle ausdrücklich (Seite zu Revenue Streams)?",
+         "antwort": "Genannt werden: Asset sale (Verkauf von Eigentumsrechten an einem physischen Produkt, z. B. Amazon-Waren, Fiat-Autos). Usage fee (Zahlung nach Nutzung, z. B. Telefonminuten, Hotelübernachtungen, Paketzustellung). Subscription fees (laufender Zugang gegen Abo, z. B. Fitnessstudio, World of Warcraft Online, Nokia Comes with Music). Lending/Renting/Leasing (zeitlich begrenztes Nutzungsrecht, z. B. Zipcar stundenweise statt Autokauf). Licensing (Nutzungsrecht an geistigem Eigentum gegen Lizenzgebühr, z. B. Medienrechte oder Technologiepatente). Die Quelle setzt die Aufzählung auf der Folgeseite fort.",
+         "source": {
+          "file": "CANVAS_Building_Blocks.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 16
+         }
+        },
+        {
+         "id": "e-canvas-10",
+         "typ": "mc",
+         "frage": "Wie unterscheidet die Canvas-Quelle feste („Menu“) von dynamischer Preisbildung?",
+         "optionen": [
+          "Fixed „Menu“ Pricing: vorab festgelegte Preise auf Basis statischer Variablen (z. B. Listenpreis, merkmals-, segment- oder mengenabhängig). Dynamic Pricing: Preise ändern sich mit den Marktbedingungen (z. B. Verhandlung, Yield Management, Real-time-market, Auktionen).",
+          "Dynamic Pricing verwendet nur Listenpreise, Fixed Menu nur Auktionen.",
+          "Bei Fixed Menu hängt der Preis ausschließlich vom Verhandlungsgeschick ab.",
+          "Yield Management gehört zur festen Listenpreisbildung."
+         ],
+         "richtig": [
+          0
+         ],
+         "antwort": "Richtig: Fixed „Menu“ Pricing: vorab festgelegte Preise auf Basis statischer Variablen (z. B. Listenpreis, merkmals-, segment- oder mengenabhängig). Dynamic Pricing: Preise ändern sich mit den Marktbedingungen (z. B. Verhandlung, Yield Management, Real-time-market, Auktionen).",
+         "source": {
+          "file": "CANVAS_Building_Blocks.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 18
+         }
+        },
+        {
+         "id": "e-canvas-11",
+         "typ": "karteikarte",
+         "frage": "In welche Kategorien teilt die Canvas-Quelle Key Activities ein?",
+         "antwort": "Production: Entwerfen, Herstellen und Ausliefern eines Produkts in großen Mengen und/oder hoher Qualität; typisch für Fertigungsunternehmen. Problem solving: neue Lösungen für individuelle Kundenprobleme; typisch für Beratungen, Krankenhäuser und andere Dienstleister (Wissensmanagement, laufende Weiterbildung). Platform/network: Aktivitäten rund um eine Plattform als Schlüsselressource, z. B. Netzwerke, Matching-Plattformen, Software oder Marken als Plattform (eBay muss die Plattform weiterentwickeln; Visa als Transaktionsplattform; Microsoft verwaltet die Schnittstelle der Windows-Plattform: Plattformmanagement, Servicebereitstellung, Plattformpromotion).",
+         "source": {
+          "file": "CANVAS_Building_Blocks.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 22
+         }
+        },
+        {
+         "id": "e-canvas-12",
+         "typ": "karteikarte",
+         "frage": "Welche drei Motive für Partnerschaften nennt die Canvas-Quelle?",
+         "antwort": "1. Optimization and economy of scale: grundlegende Käufer-Lieferanten-Beziehung, um Ressourcen und Aktivitäten zu allokieren; oft Kostensenkung durch Outsourcing oder geteilte Infrastruktur. 2. Reduction of risk and uncertainty: Partnerschaften in unsicheren, wettbewerbsintensiven Umfeldern; auch strategische Allianzen von Wettbewerbern in einem Bereich bei Wettbewerb in einem anderen (Beispiel Blu-ray: gemeinsame Entwicklung des Formats, Wettbewerb beim Verkauf der eigenen Blu-ray-Produkte). 3. Acquisition of particular resources and activities: nicht alle Ressourcen/Aktivitäten selbst besitzen oder ausführen, sondern bei anderen beziehen (z. B. Handyhersteller lizenziert ein Betriebssystem; Versicherer stützt sich auf unabhängige Vermittler statt eines eigenen Außendienstes).",
+         "source": {
+          "file": "CANVAS_Building_Blocks.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 24
+         }
+        },
+        {
+         "id": "e-canvas-13",
+         "typ": "offen",
+         "frage": "Unterscheiden Sie cost-driven und value-driven Cost Structures und nennen Sie typische Kostenmerkmale laut Canvas-Quelle.",
+         "antwort": "Kosten sollen in jedem Geschäftsmodell minimiert werden, aber niedrige Kostenstrukturen sind nicht für alle gleich wichtig. Cost-driven: Kosten so weit wie möglich senken, schlankste Struktur, günstige Value Propositions, maximale Automatisierung und umfangreiches Outsourcing; typisch No-frills-Airlines wie Southwest, easyJet und Ryanair. Value-driven: weniger Fokus auf die Kostenfolgen des Designs, dafür auf Wertschaffung; oft Premium-Value-Propositions und stark personalisierter Service (z. B. Luxushotels). Viele Modelle liegen dazwischen. Merkmale: Fixed costs (bleiben unabhängig von der Menge gleich, z. B. Gehälter, Mieten, Fertigungsanlagen). Variable costs (steigen proportional zur Menge; z. B. Musikfestivals oft mit hohem variablen Anteil). Economies of scale (Stückkosten sinken mit steigender Ausbringung, z. B. günstigere Einkaufskonditionen). Economies of scope (Vorteile durch größere Breite, z. B. dieselben Marketingaktivitäten oder Kanäle für mehrere Produkte).",
+         "bewertung": [
+          "Cost-driven: Minimierung, Automatisierung, Outsourcing; No-frills-Airlines",
+          "Value-driven: Wertschaffung, Premium/Personalisierung; Luxushotels",
+          "Fixed vs. variable costs",
+          "Economies of scale",
+          "Economies of scope",
+          "Viele Modelle liegen zwischen den Extremen"
+         ],
+         "source": {
+          "file": "CANVAS_Building_Blocks.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 26
+         }
+        }
+       ]
+      },
+      {
+       "id": "e-topsim",
+       "name": "TOPSIM Startup: Marktstart und Planung",
+       "karten": [
+        {
+         "id": "e-topsim-01",
+         "typ": "karteikarte",
+         "frage": "In welche Phasen gliedert die Vorlesung die TOPSIM-Startup-Simulation?",
+         "antwort": "Sieben Phasen: 1 Business idea (Idee für ein Surfboard-Startup schärfen), 2 Information (Startup Web und Handbuch auswerten), 3 Business model (Strategie wählen, Canvas erstellen), 4 Business plan (Plan und Zahlen ausarbeiten), 5 Investors (Kapital in Verhandlungen einsammeln), 6 Incorporation (Unternehmen formal gründen), 7 Management (das Startup über mehrere Perioden führen). Bis zur Gründung arbeitet man mit dem Foundation Tool an Geschäftsmodell und strategischem Businessplan.",
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 27
+         }
+        },
+        {
+         "id": "e-topsim-02",
+         "typ": "karteikarte",
+         "frage": "Was ist TOPSIM – Startup, und welche Trainingsziele nennt das Teilnehmerhandbuch?",
+         "antwort": "TOPSIM – Startup ist ein computerbasiertes Unternehmensplanspiel: Im Team wird ein unabhängiges Unternehmen in der Surfboard-Branche gegründet. Die Lernerfahrung soll schnell, risikofrei, praxisnah und nachhaltig sein (action learning). Trainingsziele: Komplexität der Informationen in einer Gründungssituation bewältigen; Nachfragepotenzial, Zielgruppen und Wettbewerbsvorteile erkennen; einen Businessplan mit dem Business-Plan-Assistenten erstellen; Optionen der Kapitalaufnahme kennen und vergleichen; Verhandlungsfähigkeiten mit Investoren entwickeln; interne und externe Rechnungslegungsdaten für die Unternehmenssteuerung interpretieren.",
+         "source": {
+          "file": "01_Participants_Manual_Foundation_Tool.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 3
+         }
+        },
+        {
+         "id": "e-topsim-03",
+         "typ": "karteikarte",
+         "frage": "Was besagt das Expertenprinzip in Phase 2 (Information) der Simulation?",
+         "antwort": "Jedes Teammitglied übernimmt einen Bereich, z. B. Produktion, Marketing oder Finanzen. Im Startup Web finden sich Angaben zu Standort, Markt, Produktion und Kunden als Grundlage für Canvas und Businessplan; das Teilnehmerhandbuch enthält Regeln und Ablauf im Detail.",
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 29
+         }
+        },
+        {
+         "id": "e-topsim-04",
+         "typ": "offen",
+         "frage": "Welche drei Strategien stellt die Vorlesung für das Surfboard-Startup in Santa Beach zur Wahl, und worin unterscheiden sie sich?",
+         "antwort": "Cost leadership: günstigstes Board durch effiziente Produktion; hohes Volumen, schlanke Kosten. Differentiation: bestes oder innovativstes Board am Markt; Qualität und Marke zählen. Niche focus: zugeschnitten auf eine klar definierte Zielgruppe; kundennah. Die Entscheidung soll zu Santa Beach und zu den Stärken des Teams passen. Quellen der Folie: Burns (2019); Porter (1980).",
+         "bewertung": [
+          "Cost leadership: Effizienz, Volumen, schlanke Kosten",
+          "Differentiation: bestes/innovativstes Board, Qualität und Marke",
+          "Niche focus: klar definierte Zielgruppe, Kundennähe"
+         ],
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 33
+         }
+        },
+        {
+         "id": "e-topsim-05",
+         "typ": "karteikarte",
+         "frage": "Warum muss der Marketing-Mix (4 Ps) zur gewählten Strategie passen? Nennen Sie das Differenzierungsbeispiel der Folie.",
+         "antwort": "Product, Price, Place und Promotion müssen zusammenpassen. Die Folie zum Differenzierungsbeispiel: Premium-Boards, höherer Preis, Fachhandel und Surfschulen, Markenkommunikation in der Szene. Leitfragen: Welche Boards in welcher Qualität? Welcher Preis passt zur Strategie? Über welche Kanäle wird verkauft? Wie wird kommuniziert?",
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 34
+         }
+        },
+        {
+         "id": "e-topsim-06",
+         "typ": "offen",
+         "frage": "In welcher Reihenfolge soll der Businessplan im Founding Tool laut Vorlesung erstellt werden?",
+         "antwort": "1. Sales forecast: Wie groß ist der Markt, welcher Marktanteil ist realistisch, Marketing-Mix festlegen. 2. Production planning: Standort wählen, Produktionsmenge, Personal und Anlagenkapazität planen. 3. Financial planning: Kredite aufnehmen und Gesellschafterkapital beschaffen. 4. Calculation: Businessplan auf Basis der eingegebenen Annahmen berechnen. 5. Analysis: Plan-GuV, Planbilanz und interne Prozesse prüfen, Werte bei Bedarf anpassen. 6. Finalization: Businessplan abschließen und ggf. einen Investor wählen.",
+         "bewertung": [
+          "Reihenfolge: Sales forecast, Production planning, Financial planning, Calculation, Analysis, Finalization",
+          "Marketing-Mix im Umsatzplan",
+          "Standort, Menge, Personal, Kapazität in der Produktion",
+          "Kredite und Gesellschafterkapital",
+          "Plan-GuV und Planbilanz prüfen"
+         ],
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 39
+         }
+        },
+        {
+         "id": "e-topsim-07",
+         "typ": "mc",
+         "frage": "Wie sind die sechs Saisons im Businessplan saisonal zugeordnet?",
+         "optionen": [
+          "Saisons 1, 3 und 5 sind Winter, Saisons 2, 4 und 6 sind Sommer.",
+          "Alle sechs Saisons sind Sommersaisons.",
+          "Saisons 1, 2 und 3 sind Winter, 4, 5 und 6 sind Sommer.",
+          "Saisons 2, 4 und 6 sind Winter, 1, 3 und 5 sind Sommer."
+         ],
+         "richtig": [
+          0
+         ],
+         "antwort": "Richtig: Saisons 1, 3 und 5 sind Winter, Saisons 2, 4 und 6 sind Sommer.",
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 40
+         }
+        },
+        {
+         "id": "e-topsim-08",
+         "typ": "karteikarte",
+         "frage": "Welchen Einfluss hat der Marketing-Mix laut Folie auf den Sales Forecast?",
+         "antwort": "Product: Qualität über Technologie- und Website-Index; Geschäftsfläche und Lieferanten prägen den Variety-Index. Price: Ein höherer Preis senkt die Nachfrage; längere Zahlungsziele werden bevorzugt. Place: Kunden holen Informationen online und über den Kundenservice; die meisten lassen sich liefern. Promotion: Werbeausgaben steigern Bekanntheit und Nachfrage. Details stehen im TOPSIM Startup Web. Aufforderung der Folie: Die Wirkung des Marketing-Mix auf den Absatz bedenken.",
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 42
+         }
+        },
+        {
+         "id": "e-topsim-09",
+         "typ": "karteikarte",
+         "frage": "Welche negativen Beispiele für Businesspläne nennt die Vorlesung?",
+         "antwort": "Persistent losses: Das Defizit wächst von Saison zu Saison, kein Break-even in Sicht. Rigid marketing mix: Preis und Werbung bleiben in allen Saisons gleich, Saison und Markt werden ignoriert.",
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 44
+         }
+        },
+        {
+         "id": "e-topsim-10",
+         "typ": "offen",
+         "frage": "Welche Finanzierungsoptionen nennt die Vorlesung für das TOPSIM-Startup, und wie berechnet sich der Gründeranteil?",
+         "antwort": "Start-up-Kapital: 100.000 € Eigenkapital je Gründungsteam. Short-term loan: Betrag je Periode anpassbar, unabhängig von Investoren; Zinsen 5 % je Halbjahr, 8 % für Überziehungskredite (Overdraft); Limit 200.000 €. In der Tool-Folie: max. 200.000 € je Saison, Laufzeit eine Saison, muss jede Saison neu eingegeben werden. External investors: mögliche Vorteile für das Unternehmen, z. B. höherer Technologie-Index; Nachteil: Abgabe von Gesellschaftsanteilen. Formel: Founders' share (%) = founders' capital ÷ (founders' capital + investor capital).",
+         "bewertung": [
+          "100.000 € Eigenkapital je Gründungsteam",
+          "Kurzfristkredit: 5 % je Halbjahr, 8 % Überziehung, Limit 200.000 €",
+          "Kreditlaufzeit eine Saison, jede Saison neu setzen",
+          "Investoren: mögliche Vorteile, Abgabe von Anteilen",
+          "Formel Founders' share = Gründerkapital ÷ (Gründerkapital + Investorenkapital)"
+         ],
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 47
+         }
+        },
+        {
+         "id": "e-topsim-11",
+         "typ": "mc",
+         "frage": "Was gilt laut Folie für den kurzfristigen Kredit im Founding Tool?",
+         "optionen": [
+          "Maximal 200.000 € je Saison, Laufzeit eine Saison; der Kredit muss jede Saison neu eingegeben werden.",
+          "Der Kredit läuft automatisch über alle sechs Saisons und muss nur einmal gesetzt werden.",
+          "Die Obergrenze beträgt 100.000 € Eigenkapital je Saison.",
+          "Überziehungskredite sind zinsfrei."
+         ],
+         "richtig": [
+          0
+         ],
+         "antwort": "Richtig: Maximal 200.000 € je Saison, Laufzeit eine Saison; der Kredit muss jede Saison neu eingegeben werden.",
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 48
+         }
+        },
+        {
+         "id": "e-topsim-12",
+         "typ": "offen",
+         "frage": "Vergleichen Sie die drei möglichen Investoren Kelly Surfergirl, Dagobert Moneyman und Henry Boss anhand der Folienangaben.",
+         "antwort": "Kelly Surfergirl (ehemalige Surf-Meisterin, Motivationscoach und Branchen-Influencerin): 200.000 € Venture Capital gegen 30 % Anteile; Vorteile: Produktionsproduktivität +5 %, Awareness +5 Punkte. Dagobert Moneyman (ehemaliger Banker und CFO einer Designagentur): 300.000 € Venture Capital gegen 40 % Anteile; Vorteile: 1 % Rabatt auf Bankkredite, Website +8 Punkte bei gleichem Budget. Henry Boss (Industriemagnat mit großem Lieferantennetzwerk): 500.000 € Venture Capital gegen 51 % Anteile; Vorteil: 10 € Rabatt auf Material. Die Investoren entscheiden laut Folie anhand von Pitch Deck und Finanzüberblick; im Tool wird der bevorzugte Investor angegeben.",
+         "bewertung": [
+          "Kelly: 200.000 €, 30 %, Produktivität +5 %, Awareness +5",
+          "Dagobert: 300.000 €, 40 %, 1 % Kreditrabatt, Website +8 bei gleichem Budget",
+          "Henry: 500.000 €, 51 %, 10 € Materialrabatt"
+         ],
+         "source": {
+          "file": "4_TopSim 1_Preparing Market Launch.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 50
+         }
+        },
+        {
+         "id": "e-topsim-13",
+         "typ": "karteikarte",
+         "frage": "Was ist der Planning Guide, und worauf muss man bei den Ergebnissen achten?",
+         "antwort": "Der Planning Guide (nur verfügbar, wenn die Seminarleitung ihn freischaltet) simuliert die nächste Periode auf Basis der eigenen Schätzungen, z. B. des erwarteten Absatzes. Er soll helfen, die Komplexität der Simulation und die Zusammenhänge der Entscheidungen zu verstehen. Jede Nutzung kostet 2.000 € (sofern nicht anders angegeben). Die angezeigten Kennzahlen beruhen auf den eingegebenen Absatzprognosen; weichen die tatsächlichen Absatzzahlen ab, weichen auch die Ergebnisse ab. Nach der Gründung lassen sich im ursprünglichen Businessplan keine Änderungen mehr vornehmen; für neue Prognosen ist dieser (kostenpflichtige) Service nötig.",
+         "source": {
+          "file": "01_Participants_Manual_Foundation_Tool.pdf",
+          "ordner": "entrepreneurship",
+          "seite": 7
+         }
+        }
+       ]
       }
      ]
     }
